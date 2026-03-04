@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+:root {
+    --color-primary: orange;
+    --color-primary-hover:red;
+    --color-secondary: #6366f1;
+    --color-accent: #ec4899;
+    --color-bg: #f9fafb;
+    --color-bg-light: #f9fafb;
+    --color-text: #1f2937;
+    --color-text-muted: #6b7280;
+    --color-card-bg:green;
+    --color-border: #e5e7eb;
+    --color-border-light: #d1d5db;
+    --color-nav-bg: rgba(255, 255, 255, 0.8);
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --color-error: #ef4444;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-bg);
+        color: var(--color-text);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+        @apply transition-all duration-200;
+    }
+}
+
+@layer components {
+    .card {
+        background-color: var(--color-card-bg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-lg);
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        border-color: var(--color-primary);
+    }
+
+    .btn-primary {
+        background-color: var(--color-primary);
+        color:green
+        padding:0.5rem 1rem;
+        border-radius:var(--radius-lg);
+        font-weight:500;
+        transition:background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+        background-color: var(--color-secondary-hover);
+    }
+
+    .btn-secondary {
+        background-color: transparent;
+        border: 1px solid var(--color-primary);
+        color: var(--color-primary);
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius-lg);
+        font-weight: 500;
+        transition: background-color 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover {
+        background-color: var(--color-primary);
+        color: #fff;
+    }
+
+    .input-field {
+        width: 100%;
+        background-color: var(--color-bg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        padding: 0.5rem 1rem;
+        color: var(--color-text);
+    }
+
+    .input-field::placeholder {
+        color: var(--color-text-muted);
+    }
+
+    .input-field:focus {
+        outline: none;
+        border-color: var(--color-primary);
+    }
+}
+
+@layer utilities {
+    .text-gradient {
+        background: linear-gradient(to right, #6366f1, #a855f7);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-accent {
+        background: linear-gradient(to right, #ec4899, #f59e0b);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .glass-effect {
+        @apply bg-white/10 backdrop-blur-xl border border-white/20 rounded-lg;
+    }
+
+    .shadow-glow {
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+    }
+
+    .shadow-glow-secondary {
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+    }
+
+    .hover-lift {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+    }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.animate-slideInLeft {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.animate-slideInRight {
+    animation: slideInRight 0.6s ease-out;
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
