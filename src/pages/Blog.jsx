@@ -5,38 +5,68 @@ function Blog() {
   const { appData } = useAppData();
 
   return (
-    <div className="py-12">
-      <div className="mb-12">
-        <h1 className="text-4xl font-bold text-gradient mb-4">Blog</h1>
-        <p className="text-lg text-text-muted">Latest articles and insights from our team</p>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16">
+      {/* Header */}
+      <div className="mb-10 md:mb-16 text-center md:text-left">
+        <h1 className="text-4xl md:text-5xl font-bold text-gradient mb-4 tracking-tight">
+          Blog
+        </h1>
+        <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto md:mx-0">
+          Latest articles and insights from our team
+        </p>
       </div>
 
-      <div className="space-y-6">
-        {appData.blogPosts.map(post => (
-          <article key={post.id} className="bg-card-bg rounded-lg p-6 border border-border hover:border-primary transition-colors cursor-pointer">
-            <div className="flex items-start justify-between mb-2">
-              <h2 className="text-2xl font-bold text-primary">{post.title}</h2>
-              <span className="text-sm text-text-muted">{new Date(post.date).toLocaleDateString()}</span>
+      {/* Blog Posts - Stacked on mobile, better spacing on larger screens */}
+      <div className="space-y-8 md:space-y-10">
+        {appData.blogPosts.map((post) => (
+          <article
+            key={post.id}
+            className="bg-card-bg border border-border hover:border-primary rounded-2xl p-6 md:p-8 transition-all duration-300 hover:shadow-xl group cursor-pointer"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
+              <h2 className="text-2xl md:text-3xl font-bold text-primary leading-tight group-hover:text-primary/90 transition-colors">
+                {post.title}
+              </h2>
+              <span className="text-sm text-text-muted whitespace-nowrap font-medium">
+                {new Date(post.date).toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </span>
             </div>
-            <div className="flex items-center gap-2 mb-4 text-text-muted">
-              <span className="text-sm">By {post.author}</span>
+
+            <div className="flex items-center gap-2 mb-5 text-text-muted text-sm">
+              <span>By {post.author}</span>
             </div>
-            <p className="text-text-muted mb-4">{post.excerpt}</p>
-            <button className="text-primary hover:text-primary-hover transition-colors font-medium">
-              Read More →
+
+            <p className="text-text-muted leading-relaxed mb-6 text-base md:text-[17px] line-clamp-3">
+              {post.excerpt}
+            </p>
+
+            <button className="inline-flex items-center gap-2 text-primary hover:text-primary-hover font-medium transition-colors group-hover:gap-3">
+              Read More
+              <span className="transition-transform group-hover:translate-x-1">→</span>
             </button>
           </article>
         ))}
       </div>
 
-      <div className="mt-12 p-8 bg-card-bg rounded-lg border border-border">
-        <h2 className="text-2xl font-bold mb-4">Categories</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {['Web Development', 'Design', 'Performance', 'JavaScript', 'React', 'CSS', 'Tutorials', 'Tips'].map(category => (
-            <button key={category} className="px-4 py-2 bg-bg rounded-lg border border-border hover:border-primary transition-colors text-text-muted hover:text-primary">
-              {category}
-            </button>
-          ))}
+      {/* Categories Section - Fully Responsive */}
+      <div className="mt-16 md:mt-20 p-6 md:p-10 bg-card-bg rounded-2xl border border-border">
+        <h2 className="text-2xl md:text-3xl font-bold mb-6 text-text">Categories</h2>
+        
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
+          {['Web Development', 'Design', 'Performance', 'JavaScript', 'React', 'CSS', 'Tutorials', 'Tips'].map(
+            (category) => (
+              <button
+                key={category}
+                className="px-5 py-3.5 bg-bg border border-border hover:border-primary hover:text-primary rounded-xl text-sm md:text-base font-medium text-text-muted transition-all active:scale-95"
+              >
+                {category}
+              </button>
+            )
+          )}
         </div>
       </div>
     </div>
