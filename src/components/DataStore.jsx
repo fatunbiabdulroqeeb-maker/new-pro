@@ -11,15 +11,15 @@ export const DataProvider = ({ children }) => {
       { id: 4, name: 'Mobile App Dev', description: 'Cross-platform mobile applications', price: '$3000' },
     ],
     blogPosts: [
-      { id: 1, title: 'Getting Started with React', author: 'John Doe', date: '2026-03-01', excerpt: 'Learn the basics of React and build your first component.' },
-      { id: 2, title: 'Modern CSS Techniques', author: 'Jane Smith', date: '2026-02-28', excerpt: 'Explore the latest CSS features for responsive design.' },
-      { id: 3, title: 'Web Performance Tips', author: 'Mike Johnson', date: '2026-02-25', excerpt: 'Optimize your website for better performance.' },
+      { id: 1, title: 'Getting Started with React', author: 'AbdulRoqeeb Fatunbi', date: '2026-03-01', excerpt: 'Learn the basics of React and build your first component.' },
+      { id: 2, title: 'Modern CSS Techniques', author: 'Bibson Oluwaseyi', date: '2026-02-28', excerpt: 'Explore the latest CSS features for responsive design.' },
+      { id: 3, title: 'Web Performance Tips', author: 'AbdulGafar olajunwan', date: '2026-02-25', excerpt: 'Optimize your website for better performance.' },
       { id: 4, title: 'JavaScript Best Practices', author: 'Sarah Lee', date: '2026-02-20', excerpt: 'Write cleaner and more maintainable JavaScript code.' },
     ],
     userProfiles: [
-      { id: 1, name: 'John Doe', role: 'Lead Developer', bio: 'Full-stack developer with 5+ years experience' },
-      { id: 2, name: 'Jane Smith', role: 'UI/UX Designer', bio: 'Creative designer passionate about user experience' },
-      { id: 3, name: 'Mike Johnson', role: 'Project Manager', bio: 'Experienced in agile project management' },
+      { id: 1, name: 'AbdulRoqeeb Fatunbi', role: 'Lead Developer', bio: 'Full-stack developer with 5+ years experience' },
+      { id: 2, name: 'Bibson Oluwaseyi', role: 'UI/UX Designer', bio: 'Creative designer passionate about user experience' },
+      { id: 3, name: 'AbdulGafar olajunwan', role: 'Project Manager', bio: 'Experienced in agile project management' },
     ],
     teamMembers: [
       { name: 'bibson', age: 21, city: 'San Francisco', role: 'Developer' },
@@ -28,12 +28,12 @@ export const DataProvider = ({ children }) => {
       { name: 'gafar', age: 18, city: 'Austin', role: 'Analyst' }
     ],
     profileData: {
-      name: 'John Doe',
-      age: 25,
-      city: 'New York'
+      name: 'AbdulRoqeeb Fatunbi',
+      age: 17,
+      city: 'Kwara, Nigeria',
     },
     contactInfo: {
-      email: 'hello@gmail.com',
+      email: 'fatunbiabdulroqeeb@gmail.com',
       phone: '+234 707 742 6954',
       location: 'Nigeria, Kwara'
     }
